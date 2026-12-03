@@ -4,19 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#555D43">
-<meta name="description" content="درگاه ارتباطی گروه زیست‌شناسی دانشگاه فردوسی مشهد">
+<meta name="theme-color" content="#394d40">
+<meta name="description" content="درگاه رسمی گروه زیست‌شناسی دانشگاه فردوسی مشهد">
 <title>گروه زیست‌شناسی | دانشگاه فردوسی مشهد</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
 
 <style>
 :root {
-  --olive: #555D43;
-  --dark: #394333;
-  --sage: #858B70;
-  --cream: #F4F2E9;
-  --paper: #FCFBF7;
-  --stone: #DDDCCF;
-  --text: #34392F;
+  --olive: #526b55;
+  --dark: #304638;
+  --sage: #8d9b7d;
+  --cream: #f5f3eb;
+  --paper: #fffefa;
+  --line: #e4e2d7;
+  --text: #343d34;
+  --muted: #777e72;
 }
 
 * { box-sizing: border-box; }
@@ -31,25 +34,31 @@ body {
   line-height: 2;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 .container {
-  width: min(1080px, 90%);
+  width: min(1120px, 91%);
   margin: auto;
 }
 
 /* Navigation */
 
 nav {
-  background: var(--paper);
-  border-bottom: 1px solid var(--stone);
+  background: rgba(255,254,250,.97);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
 }
 
 .nav-inner {
   min-height: 76px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: 20px;
 }
 
@@ -60,14 +69,14 @@ nav {
 }
 
 .brand-mark {
-  width: 43px;
-  height: 43px;
+  width: 45px;
+  height: 45px;
   border: 1px solid var(--olive);
   color: var(--olive);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .brand-name {
@@ -78,259 +87,373 @@ nav {
 
 .brand-sub {
   font-size: 10px;
-  color: #777A6D;
+  color: var(--muted);
 }
 
-.nav-label {
-  color: var(--olive);
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
   font-size: 12px;
+  color: #626c60;
+}
+
+.nav-links a:hover {
+  color: var(--olive);
 }
 
 /* Hero */
 
 .hero {
-  background: var(--olive);
-  color: white;
-  padding: 78px 20px 85px;
-  text-align: center;
+  min-height: 570px;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  background:
+    linear-gradient(0deg, rgba(28,52,39,.78),
+    rgba(28,52,39,.43)),
+    url("images/biology-wall.jpg") center 48% / cover no-repeat;
   overflow: hidden;
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  border: 1px solid #ffffff19;
-  border-radius: 50%;
-}
-
-.hero::before {
-  top: -170px;
-  right: -100px;
-}
-
-.hero::after {
-  bottom: -210px;
-  left: -100px;
 }
 
 .hero-content {
   position: relative;
   z-index: 1;
+  padding: 70px 20px;
 }
 
-.eyebrow {
-  color: #D9DACB;
+.hero-label {
   font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.hero-symbol {
-  width: 92px;
-  height: 92px;
-  margin: 23px auto;
-  border: 1px solid #D9DACB;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 43px;
+  letter-spacing: 3px;
+  color: #e1e7d8;
 }
 
 .hero h1 {
-  font-size: clamp(26px, 5vw, 40px);
-  margin: 8px 0;
-  font-weight: 700;
+  font-size: clamp(29px, 5vw, 48px);
+  margin: 16px 0 5px;
+  line-height: 1.8;
 }
 
 .hero h2 {
   direction: ltr;
   font-family: Georgia, serif;
-  font-size: 17px;
   font-weight: normal;
-  color: #E1E1D7;
-  margin: 5px 0;
+  font-size: 20px;
+  margin: 0;
+  color: #e2e8dd;
 }
 
 .hero p {
-  color: #E1E1D7;
-  font-size: 13px;
-  margin-top: 20px;
-}
-
-/* Main */
-
-main {
-  padding: 55px 0;
-}
-
-.intro {
-  max-width: 700px;
-  margin: 0 auto 55px;
-  text-align: center;
-}
-
-.intro .small-title {
-  color: var(--sage);
-  font-size: 12px;
-}
-
-.intro h2 {
-  font-size: 23px;
-  color: var(--dark);
-  margin: 8px 0;
-}
-
-.intro p {
-  color: #73766B;
   font-size: 14px;
-  line-height: 2.3;
+  color: #f0f0e9;
+  margin: 15px 0 30px;
 }
 
-/* Sections */
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.section-heading h2 {
+.hero-button {
+  display: inline-block;
+  padding: 10px 28px;
+  background: #f4f2e9;
   color: var(--dark);
-  font-size: 21px;
+  border-radius: 5px;
+  font-size: 12px;
+  transition: .25s;
+}
+
+.hero-button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* General sections */
+
+section {
+  scroll-margin-top: 95px;
+}
+
+.section {
+  padding: 75px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-title span {
+  font-size: 11px;
+  color: var(--sage);
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  font-size: 24px;
+  color: var(--dark);
+  margin: 7px 0;
+}
+
+.section-title p {
+  font-size: 12px;
+  color: var(--muted);
   margin: 0;
 }
 
-.section-heading p {
-  color: #858578;
-  font-size: 12px;
-  margin: 5px 0;
+/* Introduction */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  display: block;
+  border-radius: 5px;
+  object-fit: cover;
+  box-shadow: 14px 14px 0 #e3e3d6;
+}
+
+.about-text .eyebrow {
+  color: var(--sage);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.about-text h2 {
+  font-size: 25px;
+  color: var(--dark);
+  margin: 8px 0 15px;
+}
+
+.about-text p {
+  font-size: 14px;
+  line-height: 2.5;
+  color: #70766c;
+}
+
+/* Links */
+
+.links-section {
+  background: var(--paper);
 }
 
 .links {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 18px;
 }
 
 .link-card {
-  background: var(--paper);
-  border: 1px solid var(--stone);
-  border-radius: 15px;
-  padding: 23px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 28px 17px;
+  border-radius: 10px;
   text-align: center;
-  transition: .25s ease;
+  transition: .3s;
 }
 
 .link-card:hover {
-  border-color: var(--olive);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px #555D4315;
+  transform: translateY(-6px);
+  border-color: var(--sage);
+  box-shadow: 0 12px 28px #30463812;
 }
 
 .link-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 12px;
-  background: #E9E9DF;
+  width: 53px;
+  height: 53px;
+  background: #eef0e8;
   color: var(--olive);
-  border-radius: 13px;
+  border-radius: 15px;
+  margin: 0 auto 13px;
   display: grid;
   place-items: center;
-  font-size: 23px;
+  font-size: 24px;
 }
 
 .link-card h3 {
   font-size: 14px;
-  margin: 0;
   color: var(--dark);
+  margin: 0;
 }
 
 .link-card p {
+  color: var(--muted);
   font-size: 11px;
-  color: #858578;
   margin: 5px 0 0;
+}
+
+/* Announcements */
+
+.announcement {
+  background: #e9ecdf;
+  border: 1px solid #dfe4d5;
+  border-radius: 10px;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.announcement-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  background: white;
+  color: var(--olive);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+}
+
+.announcement h3 {
+  color: var(--dark);
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.announcement p {
+  color: #737b6d;
+  font-size: 12px;
+  margin: 0;
 }
 
 /* Contact */
 
 .contact {
-  margin-top: 65px;
-  background: #E9E8DD;
-  border-radius: 20px;
-  padding: 35px;
+  background: var(--dark);
+  color: white;
+  border-radius: 15px;
+  padding: 40px;
+}
+
+.contact .section-title h2 {
+  color: white;
+}
+
+.contact .section-title p {
+  color: #d0d7ca;
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-top: 25px;
 }
 
 .contact-item {
-  padding: 17px;
-  border-right: 2px solid var(--sage);
+  padding: 15px;
+  border-right: 2px solid #9cac8b;
 }
 
 .contact-item span {
-  color: var(--olive);
+  color: #c3d0b5;
   font-size: 12px;
 }
 
 .contact-item p {
   font-size: 13px;
-  margin: 4px 0;
+  color: white;
+  margin: 5px 0;
   overflow-wrap: anywhere;
 }
 
 /* Footer */
 
 footer {
-  background: var(--dark);
-  color: #E5E5D9;
-  padding: 32px 15px;
+  margin-top: 75px;
+  padding: 35px 15px;
+  background: #27392e;
+  color: #e9ecdf;
   text-align: center;
 }
 
 footer h3 {
-  font-size: 15px;
+  font-size: 16px;
   margin: 0;
 }
 
 footer p {
-  color: #C4C7B7;
   font-size: 11px;
-  margin: 7px 0;
+  color: #c3cdbd;
+  margin: 6px 0;
 }
 
 .footer-line {
-  width: 45px;
   height: 1px;
-  background: #AEB49B;
+  width: 55px;
+  background: #9eae91;
   margin: 17px auto;
 }
 
-@media (max-width: 650px) {
-  .nav-label { display: none; }
+/* Responsive */
 
-  .hero { padding: 58px 15px 65px; }
+@media(max-width: 750px) {
+  .nav-inner {
+    min-height: 68px;
+  }
 
-  .links { grid-template-columns: repeat(2, 1fr); }
+  .nav-links {
+    gap: 12px;
+    font-size: 10px;
+  }
 
-  .contact { padding: 24px 18px; }
+  .brand-name { font-size: 12px; }
+
+  .hero { min-height: 460px; }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-image {
+    max-width: 500px;
+    margin: auto;
+  }
+
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 5px;
+    gap: 8px;
+  }
+}
+
+@media(max-width: 450px) {
+  .nav-links {
+    gap: 9px;
+    font-size: 9px;
   }
 
-  .contact-item {
-    padding: 10px 14px;
+  .brand-mark {
+    width: 37px;
+    height: 37px;
   }
 
-  main { padding: 42px 0; }
+  .hero { min-height: 390px; }
+
+  .section { padding: 52px 0; }
+
+  .links { gap: 10px; }
+
+  .link-card {
+    padding: 21px 8px;
+  }
+
+  .contact { padding: 28px 18px; }
+
+  .announcement { padding: 20px 15px; }
 }
 </style>
 </head>
@@ -339,105 +462,180 @@ footer p {
 
 <nav>
   <div class="container nav-inner">
-    <div class="brand">
+    <a class="brand" href="#home">
       <div class="brand-mark">❧</div>
       <div>
         <div class="brand-name">گروه زیست‌شناسی</div>
         <div class="brand-sub">دانشگاه فردوسی مشهد</div>
       </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#about">درباره گروه</a>
+      <a href="#links">ارتباطات</a>
+      <a href="#news">اطلاعیه‌ها</a>
+      <a href="#contact">تماس</a>
     </div>
-    <div class="nav-label">درگاه ارتباطی گروه</div>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow">FACULTY OF SCIENCE</div>
-    <div class="hero-symbol">🌿</div>
+    <div class="hero-label">FACULTY OF SCIENCE</div>
     <h1>گروه زیست‌شناسی</h1>
     <h2>Department of Biology</h2>
     <p>دانشگاه فردوسی مشهد</p>
+    <a class="hero-button" href="#about">آشنایی با گروه</a>
   </div>
 </header>
 
-<main class="container">
+<main>
 
-  <section class="intro">
-    <div class="small-title">WELCOME TO BIOLOGY</div>
-    <h2>به گروه زیست‌شناسی خوش آمدید</h2>
-    <p>
-      درگاه ارتباطی گروه زیست‌شناسی دانشگاه فردوسی مشهد.
-      از اینجا می‌توانید به وب‌سایت رسمی، شبکه‌های اطلاع‌رسانی
-      و اطلاعات تماس گروه دسترسی داشته باشید.
-    </p>
-  </section>
+<section class="section" id="about">
+  <div class="container about">
 
-  <section>
-    <div class="section-heading">
+    <div class="about-image">
+      <img
+        src="images/biology-wall.jpg"
+        alt="تابلوی گروه زیست‌شناسی دانشگاه فردوسی مشهد">
+    </div>
+
+    <div class="about-text">
+      <div class="eyebrow">ABOUT OUR DEPARTMENT</div>
+      <h2>درباره گروه زیست‌شناسی</h2>
+      <p>
+        به گروه زیست‌شناسی دانشگاه فردوسی مشهد خوش آمدید.
+        این درگاه با هدف تسهیل دسترسی دانشجویان، استادان
+        و علاقه‌مندان به اطلاعات و مسیرهای ارتباطی گروه
+        زیست‌شناسی طراحی شده است.
+      </p>
+      <p>
+        از طریق این صفحه می‌توانید به وب‌سایت رسمی،
+        کانال‌های اطلاع‌رسانی و اخبار و برنامه‌های گروه
+        دسترسی داشته باشید.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section links-section" id="links">
+  <div class="container">
+
+    <div class="section-title">
+      <span>CONNECT WITH US</span>
       <h2>راه‌های ارتباطی</h2>
-      <p>تمام مسیرهای دسترسی به گروه در یک نگاه</p>
+      <p>تمام مسیرهای دسترسی به گروه زیست‌شناسی</p>
     </div>
 
     <div class="links">
 
-      <a class="link-card" href="https://bio.um.ac.ir/">
+      <a class="link-card"
+         href="https://bio.um.ac.ir/"
+         target="_blank" rel="noopener">
         <div class="link-icon">⌂</div>
         <h3>وب‌سایت رسمی</h3>
         <p>معرفی و اطلاعات گروه</p>
       </a>
 
-      <a class="link-card" href="#" target="_blank" rel="noopener">
+      <a class="link-card" href="#"
+         target="_blank" rel="noopener">
         <div class="link-icon">➤</div>
         <h3>تلگرام</h3>
         <p>کانال اطلاع‌رسانی</p>
       </a>
 
-      <a class="link-card" href="#" target="_blank" rel="noopener">
+      <a class="link-card" href="#"
+         target="_blank" rel="noopener">
         <div class="link-icon">✉</div>
         <h3>ایتا</h3>
         <p>کانال اطلاع‌رسانی</p>
       </a>
 
-      <a class="link-card" href="#" target="_blank" rel="noopener">
+      <a class="link-card" href="#"
+         target="_blank" rel="noopener">
         <div class="link-icon">◈</div>
         <h3>بله</h3>
         <p>کانال اطلاع‌رسانی</p>
       </a>
 
-      <a class="link-card" href="#" target="_blank" rel="noopener" style="grid-column: 1/-1">
+      <a class="link-card" href="#"
+         target="_blank" rel="noopener">
         <div class="link-icon">⌖</div>
-        <h3>موقعیت در نشان</h3>
+        <h3>موقعیت گروه</h3>
         <p>مشاهده موقعیت و مسیریابی</p>
       </a>
 
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="section-heading">
-      <h2>تماس با ما</h2>
-      <p>برای ارتباط با گروه زیست‌شناسی</p>
-    </div>
-
-    <div class="contact-grid">
-
-      <div class="contact-item">
-        <span>☎ شماره تماس</span>
-        <p>شماره تلفن گروه را وارد کنید</p>
-      </div>
-
-      <div class="contact-item">
-        <span>✉ پست الکترونیکی</span>
-        <p>ایمیل رسمی گروه را وارد کنید</p>
-      </div>
-
-      <div class="contact-item">
-        <span>⌖ نشانی</span>
-        <p>دانشگاه فردوسی مشهد، دانشکده علوم، گروه زیست‌شناسی</p>
-      </div>
+      <a class="link-card" href="#contact">
+        <div class="link-icon">✆</div>
+        <h3>تماس با گروه</h3>
+        <p>اطلاعات تماس و نشانی</p>
+      </a>
 
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <div class="container">
+
+    <div class="section-title">
+      <span>LATEST NEWS</span>
+      <h2>اطلاعیه‌ها و اخبار</h2>
+      <p>آخرین اخبار و برنامه‌های گروه زیست‌شناسی</p>
+    </div>
+
+    <div class="announcement">
+      <div class="announcement-icon">✦</div>
+      <div>
+        <h3>درگاه اطلاع‌رسانی گروه زیست‌شناسی</h3>
+        <p>
+          اطلاعیه‌ها و اخبار جدید گروه از طریق
+          مسیرهای رسمی اطلاع‌رسانی منتشر خواهند شد.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+
+    <div class="contact">
+
+      <div class="section-title">
+        <span>CONTACT US</span>
+        <h2>تماس با ما</h2>
+        <p>راه‌های ارتباط با گروه زیست‌شناسی</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-item">
+          <span>☎ شماره تماس</span>
+          <p>اطلاعات تماس گروه</p>
+        </div>
+
+        <div class="contact-item">
+          <span>✉ پست الکترونیکی</span>
+          <p>ایمیل رسمی گروه</p>
+        </div>
+
+        <div class="contact-item">
+          <span>⌖ نشانی</span>
+          <p>
+            دانشگاه فردوسی مشهد،
+            دانشکده علوم، گروه زیست‌شناسی
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
@@ -445,7 +643,11 @@ footer p {
   <h3>گروه زیست‌شناسی</h3>
   <p>دانشگاه فردوسی مشهد | دانشکده علوم</p>
   <div class="footer-line"></div>
-  <p>Department of Biology · Ferdowsi University of Mashhad</p>
+  <p>
+    Department of Biology ·
+    Ferdowsi University of Mashhad
+  </p>
+  <p>© All Rights Reserved</p>
 </footer>
 
 </body>
