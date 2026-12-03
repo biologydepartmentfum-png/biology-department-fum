@@ -1,1128 +1,274 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#263a2d">
-
-<title>گروه زیست‌شناسی | دانشگاه فردوسی مشهد</title>
-<meta name="description" content="گروه زیست‌شناسی دانشگاه فردوسی مشهد، قطب زیست‌شناسی شرق کشور، تأسیس ۱۳۴۷">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --olive: #344b38;
-  --olive-dark: #24372b;
-  --olive-light: #64765b;
-  --cream: #f5f2e9;
-  --paper: #fffdf7;
-  --gold: #b69a63;
-  --text: #28372d;
-  --muted: #777e72;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Vazirmatn', sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  line-height: 1.9;
-}
-
-a { text-decoration: none; color: inherit; }
-
-button { font-family: inherit; }
-
-.container {
-  width: min(1160px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(36,55,43,.96);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.nav {
-  min-height: 82px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-}
-
-.brand-icon {
-  width: 43px;
-  height: 43px;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 23px;
-  color: #d7c49b;
-}
-
-.brand strong {
-  display: block;
-  font-size: 14px;
-}
-
-.brand small {
-  display: block;
-  color: #c1c8b9;
-  font-size: 10px;
-  direction: ltr;
-  text-align: right;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  color: #e8e9df;
-  font-size: 12px;
-}
-
-.nav-links a {
-  transition: .25s;
-}
-
-.nav-links a:hover { color: #d5bd8b; }
-
-.nav-cta {
-  border: 1px solid var(--gold);
-  padding: 8px 17px;
-  border-radius: 4px;
-  font-size: 12px;
-  color: white;
-  transition: .3s;
-}
-
-.nav-cta:hover {
-  background: var(--gold);
-  color: var(--olive-dark);
-}
-
-.menu-btn {
-  display: none;
-  border: 1px solid #87917f;
-  background: transparent;
-  color: white;
-  padding: 5px 12px;
-  border-radius: 4px;
-  font-size: 21px;
-}
-
-/* HERO */
-
-.hero {
-  position: relative;
-  min-height: 650px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  color: white;
-  background:
-    linear-gradient(90deg, rgba(20,37,27,.88), rgba(20,37,27,.35)),
-    linear-gradient(0deg, rgba(20,37,27,.55), transparent),
-    url('images/biology-wall.jpg') center 48% / cover no-repeat,
-    var(--olive-dark);
-}
-
-.hero-content {
-  width: min(1160px, 90%);
-  margin: auto;
-  position: relative;
-  z-index: 2;
-  padding: 100px 0;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #ddc99e;
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-bottom: 24px;
-}
-
-.eyebrow::before {
-  content: "";
-  width: 35px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-size: clamp(32px, 5vw, 58px);
-  line-height: 1.65;
-  font-weight: 800;
-  max-width: 760px;
-  margin-bottom: 12px;
-}
-
-.hero h1 span { color: #d6bd89; }
-
-.hero-en {
-  direction: ltr;
-  text-align: right;
-  font-size: 16px;
-  color: #e0e4d9;
-  margin-bottom: 20px;
-  letter-spacing: .3px;
-}
-
-.hero-desc {
-  max-width: 570px;
-  color: #e1e4dc;
-  font-size: 14px;
-  line-height: 2.3;
-  margin-bottom: 32px;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  padding: 12px 24px;
-  border-radius: 3px;
-  font-size: 13px;
-  transition: .3s;
-}
-
-.btn-primary {
-  background: var(--gold);
-  color: #26372a;
-}
-
-.btn-primary:hover {
-  background: #d3bb8c;
-  transform: translateY(-3px);
-}
-
-.btn-outline {
-  border: 1px solid rgba(255,255,255,.55);
-  color: white;
-}
-
-.btn-outline:hover {
-  background: white;
-  color: var(--olive);
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 28px;
-  left: 5%;
-  right: 5%;
-  display: flex;
-  justify-content: space-between;
-  color: #e2e4da;
-  font-size: 11px;
-  z-index: 2;
-}
-
-.hero-bottom span { letter-spacing: 1px; }
-
-/* INTRO */
-
-.intro {
-  padding: 100px 0;
-}
-
-.section-label {
-  color: var(--olive-light);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-size: clamp(25px, 3vw, 36px);
-  color: var(--olive-dark);
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.intro-text p {
-  color: #697267;
-  font-size: 14px;
-  line-height: 2.5;
-  margin-bottom: 22px;
-}
-
-.intro-image {
-  position: relative;
-  min-height: 340px;
-  background:
-    linear-gradient(0deg, rgba(35,52,40,.35), transparent),
-    url('images/biology-wall.jpg') center / cover no-repeat,
-    #d9dece;
-  border-radius: 3px;
-}
-
-.intro-image::after {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(255,255,255,.65);
-}
-
-.established {
-  position: absolute;
-  bottom: 25px;
-  right: -25px;
-  background: var(--olive);
-  color: white;
-  padding: 19px 28px;
-  z-index: 2;
-}
-
-.established strong {
-  display: block;
-  font-size: 30px;
-  color: #dfc997;
-}
-
-.established small { font-size: 11px; }
-
-/* STATISTICS */
-
-.stats {
-  background: var(--olive);
-  color: white;
-  padding: 40px 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  text-align: center;
-}
-
-.stat {
-  border-left: 1px solid rgba(255,255,255,.17);
-  padding: 12px;
-}
-
-.stat:last-child { border: none; }
-
-.stat strong {
-  display: block;
-  color: #d8c394;
-  font-size: 30px;
-  font-weight: 700;
-}
-
-.stat span {
-  color: #e0e5db;
-  font-size: 12px;
-}
-
-/* SECTIONS */
-
-.section {
-  padding: 95px 0;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-/* FACULTY */
-
-.faculty {
-  background: var(--paper);
-}
-
-.faculty-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.faculty-card {
-  background: #f5f2e9;
-  padding: 32px 25px;
-  text-align: center;
-  border-bottom: 3px solid transparent;
-  transition: .3s;
-}
-
-.faculty-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--gold);
-}
-
-.faculty-symbol {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 17px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #e4e6d9;
-  color: var(--olive);
-  font-size: 28px;
-}
-
-.faculty-card h3 {
-  font-size: 16px;
-  margin-bottom: 9px;
-}
-
-.faculty-card p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 20px;
-}
-
-.small-link {
-  color: var(--olive);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-/* RESEARCH */
-
-.research-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-
-.research-card {
-  background: #e9e9dc;
-  padding: 27px 20px;
-  min-height: 190px;
-  transition: .3s;
-}
-
-.research-card:hover {
-  background: var(--olive);
-  color: white;
-  transform: translateY(-5px);
-}
-
-.research-card .symbol {
-  font-size: 27px;
-  margin-bottom: 18px;
-}
-
-.research-card h3 {
-  font-size: 14px;
-  margin-bottom: 9px;
-}
-
-.research-card p {
-  font-size: 11px;
-  line-height: 2;
-  color: #747d70;
-}
-
-.research-card:hover p { color: #d8dfd3; }
-
-/* LABS */
-
-.labs {
-  background: var(--olive-dark);
-  color: white;
-}
-
-.labs .section-title { color: white; }
-.labs .section-heading p { color: #c1cbbb; }
-
-.labs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.lab-card {
-  padding: 27px;
-  border: 1px solid rgba(255,255,255,.18);
-  transition: .3s;
-}
-
-.lab-card:hover {
-  border-color: var(--gold);
-  background: rgba(255,255,255,.05);
-}
-
-.lab-card span {
-  color: var(--gold);
-  font-size: 26px;
-}
-
-.lab-card h3 {
-  font-size: 15px;
-  margin: 13px 0 8px;
-}
-
-.lab-card p {
-  font-size: 12px;
-  color: #c4cbbf;
-}
-
-/* NEWS */
-
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.news-card {
-  background: var(--paper);
-  padding: 25px;
-  border: 1px solid #e8e5db;
-}
-
-.news-card .news-tag {
-  font-size: 10px;
-  color: var(--olive-light);
-  margin-bottom: 13px;
-}
-
-.news-card h3 {
-  font-size: 15px;
-  margin-bottom: 12px;
-}
-
-.news-card p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 2.1;
-}
-
-.news-card a {
-  display: inline-block;
-  margin-top: 15px;
-  font-size: 12px;
-  color: var(--olive);
-  font-weight: 700;
-}
-
-/* LINKS */
-
-.quick-links {
-  background: #e8e8db;
-  padding: 65px 0;
-}
-
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.link-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--paper);
-  padding: 22px;
-  transition: .3s;
-}
-
-.link-card:hover {
-  background: var(--olive);
-  color: white;
-}
-
-.link-card strong { font-size: 13px; }
-.link-card span { font-size: 20px; color: var(--gold); }
-
-/* FOOTER */
-
-footer {
-  background: #1d2c22;
-  color: white;
-  padding: 60px 0 20px;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 45px;
-  padding-bottom: 40px;
-}
-
-footer h3 {
-  font-size: 16px;
-  margin-bottom: 16px;
-  color: #ddc99e;
-}
-
-footer p, footer a {
-  font-size: 12px;
-  color: #c2cbbf;
-  line-height: 2.5;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-links a:hover { color: white; }
-
-.copyright {
-  border-top: 1px solid rgba(255,255,255,.13);
-  padding-top: 18px;
-  display: flex;
-  justify-content: space-between;
-  color: #aab4a8;
-  font-size: 10px;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.english {
-  direction: ltr;
-  text-align: right;
-}
-
-/* ANIMATION */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .7s ease, transform .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 82px;
-    right: 0;
-    left: 0;
-    background: var(--olive-dark);
-    padding: 25px 6%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 15px;
-  }
-
-  .nav-links.active { display: flex; }
-  .menu-btn { display: block; }
-  .nav-cta { display: none; }
-
-  .intro-grid { grid-template-columns: 1fr; gap: 35px; }
-  .faculty-grid { grid-template-columns: repeat(2,1fr); }
-  .research-grid { grid-template-columns: repeat(2,1fr); }
-  .labs-grid { grid-template-columns: repeat(2,1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-
-@media(max-width:560px) {
-  .hero { min-height: 590px; }
-  .hero-content { padding: 75px 0; }
-  .hero h1 { font-size: 32px; }
-  .hero-en { font-size: 12px; }
-  .hero-bottom { font-size: 9px; }
-
-  .section { padding: 65px 0; }
-  .intro { padding: 65px 0; }
-
-  .stats-grid { grid-template-columns: 1fr; }
-  .stat {
-    border-left: none;
-    border-bottom: 1px solid rgba(255,255,255,.17);
-  }
-
-  .faculty-grid,
-  .research-grid,
-  .labs-grid,
-  .news-grid,
-  .links-grid,
-  .footer-grid { grid-template-columns: 1fr; }
-
-  .established { right: 10px; }
-  .copyright { flex-direction: column; }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="container nav">
-
-    <a class="brand" href="#home">
-      <div class="brand-icon">❧</div>
-      <div>
-        <strong>گروه زیست‌شناسی</strong>
-        <small>DEPARTMENT OF BIOLOGY</small>
-      </div>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">صفحه اصلی</a>
-      <a href="#about">درباره گروه</a>
-      <a href="#faculty">اعضای هیئت علمی</a>
-      <a href="#research">پژوهش</a>
-      <a href="#labs">آزمایشگاه‌ها</a>
-      <a href="#news">اخبار</a>
-      <a href="#contact">ارتباط با ما</a>
-    </nav>
-
-    <a class="nav-cta" href="https://bio.um.ac.ir/" target="_blank">
-      وب‌سایت رسمی گروه ↗
-    </a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
-  </div>
-</header>
-
-<main>
-
-<!-- HERO -->
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">دانشگاه فردوسی مشهد · از ۱۳۴۷</div>
-
-    <h1>
-      گروه زیست‌شناسی
-      <br>
-      <span>دانشگاه فردوسی مشهد</span>
-    </h1>
-
-    <div class="hero-en">
-      Department of Biology
-      <br>
-      Ferdowsi University of Mashhad
-    </div>
-
-    <p class="hero-desc">
-      قطب زیست‌شناسی شرق کشور؛ بستری برای آموزش،
-      پژوهش و گسترش مرزهای دانش در علوم زیستی.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#about" class="btn btn-primary">
-        آشنایی با گروه ←
-      </a>
-
-      <a href="https://bio.um.ac.ir/" target="_blank"
-         class="btn btn-outline">
-        وب‌سایت رسمی گروه ↗
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-bottom">
-    <span>SCIENCE · RESEARCH · LIFE</span>
-    <span>تأسیس ۱۳۴۷</span>
-  </div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="intro" id="about">
-  <div class="container intro-grid">
-
-    <div class="intro-text reveal">
-      <div class="section-label">ABOUT THE DEPARTMENT</div>
-
-      <h2 class="section-title">
-        درباره گروه زیست‌شناسی
-      </h2>
-
-      <p>
-        گروه زیست‌شناسی دانشگاه فردوسی مشهد با سابقه‌ای
-        ارزشمند از سال ۱۳۴۷، در مسیر آموزش، پژوهش و
-        توسعه علوم زیستی فعالیت می‌کند.
-      </p>
-
-      <p>
-        این گروه با تکیه بر ظرفیت علمی اعضای هیئت علمی،
-        فعالیت‌های آموزشی و پژوهشی و زیرساخت‌های علمی،
-        در گسترش دانش زیست‌شناسی و تربیت نسل آینده
-        پژوهشگران نقش‌آفرینی می‌کند.
-      </p>
-
-      <a href="https://bio.um.ac.ir/" target="_blank"
-         class="btn btn-primary">
-        آشنایی بیشتر با گروه ↗
-      </a>
-    </div>
-
-    <div class="intro-image reveal">
-      <div class="established">
-        <strong>۱۳۴۷</strong>
-        <small>سال تأسیس گروه زیست‌شناسی</small>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- STATS -->
-
-<section class="stats">
-  <div class="container stats-grid">
-
-    <div class="stat">
-      <strong>۱۳۴۷</strong>
-      <span>سال تأسیس</span>
-    </div>
-
-    <div class="stat">
-      <strong>۵۷+</strong>
-      <span>سال تجربه علمی</span>
-    </div>
-
-    <div class="stat">
-      <strong>شرق کشور</strong>
-      <span>قطب زیست‌شناسی</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- FACULTY -->
-
-<section class="section faculty" id="faculty">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <div class="section-label">ACADEMIC STAFF</div>
-      <h2 class="section-title">اعضای هیئت علمی</h2>
-      <p>
-        آشنایی با اعضای هیئت علمی و زمینه‌های تخصصی
-        فعالیت علمی و پژوهشی آن‌ها
-      </p>
-    </div>
-
-    <div class="faculty-grid">
-
-      <div class="faculty-card reveal">
-        <div class="faculty-symbol">♧</div>
-        <h3>اعضای هیئت علمی</h3>
-        <p>معرفی اساتید و اطلاعات علمی و تخصصی</p>
-        <a class="small-link" href="https://bio.um.ac.ir/" target="_blank">
-          مشاهده اطلاعات اساتید ↗
-        </a>
-      </div>
-
-      <div class="faculty-card reveal">
-        <div class="faculty-symbol">⌬</div>
-        <h3>زمینه‌های تخصصی</h3>
-        <p>آشنایی با تخصص‌ها و حوزه‌های پژوهشی</p>
-        <a class="small-link" href="https://bio.um.ac.ir/" target="_blank">
-          مشاهده اطلاعات بیشتر ↗
-        </a>
-      </div>
-
-      <div class="faculty-card reveal">
-        <div class="faculty-symbol">✧</div>
-        <h3>ارتباط علمی</h3>
-        <p>دسترسی به اطلاعات ارتباطی اعضای گروه</p>
-        <a class="small-link" href="https://bio.um.ac.ir/" target="_blank">
-          ورود به سایت گروه ↗
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH -->
-
-<section class="section" id="research">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <div class="section-label">RESEARCH AREAS</div>
-      <h2 class="section-title">حوزه‌های علمی و پژوهشی</h2>
-      <p>
-        گستره‌ای از پرسش‌های علمی درباره حیات و سازوکارهای آن
-      </p>
-    </div>
-
-    <div class="research-grid">
-
-      <div class="research-card reveal">
-        <div class="symbol">⌬</div>
-        <h3>زیست‌شناسی سلولی و مولکولی</h3>
-        <p>مطالعه ساختار، عملکرد و فرایندهای سلولی و مولکولی</p>
-      </div>
-
-      <div class="research-card reveal">
-        <div class="symbol">🧬</div>
-        <h3>ژنتیک</h3>
-        <p>بررسی وراثت، تنوع ژنتیکی و سازوکارهای ژنومی</p>
-      </div>
-
-      <div class="research-card reveal">
-        <div class="symbol">❀</div>
-        <h3>زیست‌شناسی گیاهی</h3>
-        <p>مطالعه تنوع، ساختار و فرایندهای زیستی گیاهان</p>
-      </div>
-
-      <div class="research-card reveal">
-        <div class="symbol">⌁</div>
-        <h3>زیست‌شناسی جانوری</h3>
-        <p>مطالعه تنوع، ساختار و ویژگی‌های زیستی جانوران</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- LABS -->
-
-<section class="section labs" id="labs">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <div class="section-label">LABORATORIES & FACILITIES</div>
-      <h2 class="section-title">آزمایشگاه‌ها و امکانات</h2>
-      <p>
-        زیرساخت‌های علمی و آموزشی در خدمت یادگیری و پژوهش
-      </p>
-    </div>
-
-    <div class="labs-grid">
-
-      <div class="lab-card reveal">
-        <span>⌬</span>
-        <h3>آزمایشگاه‌های آموزشی</h3>
-        <p>فضاهای آموزشی و عملی برای دانشجویان رشته زیست‌شناسی</p>
-      </div>
-
-      <div class="lab-card reveal">
-        <span>⚗</span>
-        <h3>آزمایشگاه‌های پژوهشی</h3>
-        <p>امکانات و ظرفیت‌های پژوهشی در حوزه‌های مختلف علوم زیستی</p>
-      </div>
-
-      <div class="lab-card reveal">
-        <span>❀</span>
-        <h3>مجموعه‌های علمی</h3>
-        <p>ظرفیت‌های علمی و تخصصی مرتبط با مطالعات زیستی</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- NEWS -->
-
-<section class="section" id="news">
-  <div class="container">
-
-    <div class="section-heading reveal">
-      <div class="section-label">NEWS & ANNOUNCEMENTS</div>
-      <h2 class="section-title">اخبار و اطلاعیه‌ها</h2>
-      <p>تازه‌ترین اخبار، رویدادها و اطلاعیه‌های گروه</p>
-    </div>
-
-    <div class="news-grid">
-
-      <article class="news-card reveal">
-        <div class="news-tag">اطلاعیه‌ها</div>
-        <h3>اخبار و اطلاعیه‌های آموزشی</h3>
-        <p>برای مشاهده اطلاعیه‌ها و اخبار آموزشی به وب‌سایت رسمی گروه مراجعه کنید.</p>
-        <a href="https://bio.um.ac.ir/" target="_blank">مشاهده اخبار ↗</a>
-      </article>
-
-      <article class="news-card reveal">
-        <div class="news-tag">پژوهش</div>
-        <h3>فعالیت‌های علمی و پژوهشی</h3>
-        <p>اطلاع از فعالیت‌های علمی، پژوهش‌ها و دستاوردهای گروه.</p>
-        <a href="https://bio.um.ac.ir/" target="_blank">اطلاعات بیشتر ↗</a>
-      </article>
-
-      <article class="news-card reveal">
-        <div class="news-tag">دانشجویی</div>
-        <h3>رویدادها و برنامه‌ها</h3>
-        <p>دسترسی به اطلاعات برنامه‌ها و رویدادهای علمی گروه.</p>
-        <a href="https://bio.um.ac.ir/" target="_blank">مشاهده برنامه‌ها ↗</a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- QUICK LINKS -->
-
-<section class="quick-links">
-  <div class="container">
-
-    <div class="section-heading">
-      <div class="section-label">QUICK ACCESS</div>
-      <h2 class="section-title">دسترسی سریع</h2>
-    </div>
-
-    <div class="links-grid">
-
-      <a class="link-card" href="https://bio.um.ac.ir/" target="_blank">
-        <strong>وب‌سایت رسمی گروه</strong>
-        <span>↗</span>
-      </a>
-
-      <a class="link-card" href="https://www.um.ac.ir/" target="_blank">
-        <strong>دانشگاه فردوسی مشهد</strong>
-        <span>↗</span>
-      </a>
-
-      <a class="link-card" href="https://vu.um.ac.ir/" target="_blank">
-        <strong>سامانه آموزش مجازی</strong>
-        <span>↗</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer id="contact">
-  <div class="container">
-
-    <div class="footer-grid">
-
-      <div>
-        <h3>گروه زیست‌شناسی</h3>
-        <p>
-          دانشگاه فردوسی مشهد
-          <br>
-          قطب زیست‌شناسی شرق کشور
-          <br>
-          تأسیس ۱۳۴۷
-        </p>
-        <p class="english">
-          Department of Biology
-          <br>
-          Ferdowsi University of Mashhad
-        </p>
-      </div>
-
-      <div>
-        <h3>دسترسی سریع</h3>
-        <div class="footer-links">
-          <a href="#about">درباره گروه</a>
-          <a href="#faculty">اعضای هیئت علمی</a>
-          <a href="#research">حوزه‌های پژوهشی</a>
-          <a href="#labs">آزمایشگاه‌ها</a>
-        </div>
-      </div>
-
-      <div>
-        <h3>ارتباط با ما</h3>
-        <div class="footer-links">
-          <a href="https://bio.um.ac.ir/" target="_blank">
-            وب‌سایت رسمی گروه
-          </a>
-          <a href="https://www.um.ac.ir/" target="_blank">
-            دانشگاه فردوسی مشهد
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      <span>© گروه زیست‌شناسی دانشگاه فردوسی مشهد</span>
-      <span>Department of Biology · Est. 1347</span>
-    </div>
-
-  </div>
-</footer>
-
-<script>
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-
-menuBtn.addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-  });
-});
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#555d43">
+  <meta name="description" content="درگاه معرفی گروه زیست‌شناسی دانشگاه فردوسی مشهد؛ آشنایی با گروه، اعضای هیئت علمی، حوزه‌های پژوهشی و امکانات آموزشی.">
+  <title>گروه زیست‌شناسی | دانشگاه فردوسی مشهد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #555d43;
+      --olive-deep: #343d2c;
+      --olive-soft: #737a60;
+      --cream: #f4f2e9;
+      --paper: #fbfaf6;
+      --sand: #e7e3d5;
+      --ink: #292d25;
+      --muted: #77796f;
+      --white: #fffefa;
+      --line: rgba(85,93,67,.15);
+      --shadow: 0 16px 42px rgba(48,55,37,.08);
+      --radius: 22px;
     }
-  });
-}, { threshold: 0.12 });
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      line-height: 1.9;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251,250,246,.92);
+    }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; }
+    .brand-mark {
+      width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center;
+      color:var(--cream); background:var(--olive); border-radius:16px;
+    }
+    .brand-mark svg { width:27px; height:27px; }
+    .brand-name { font-size:15px; font-weight:800; line-height:1.55; }
+    .brand-en { color:var(--muted); font-size:10px; letter-spacing:.7px; direction:ltr; text-align:right; }
+    .university { color:var(--muted); font-size:12px; white-space:nowrap; }
+    .hero {
+      position:relative; overflow:hidden; isolation:isolate;
+      margin-top:26px; min-height:310px; border-radius:30px;
+      display:flex; align-items:center;
+      background:
+        linear-gradient(90deg, rgba(38,46,30,.82), rgba(54,63,41,.93)),
+        url("images/biology-wall.jpg") center/cover no-repeat,
+        var(--olive);
+      color:var(--white);
+    }
+    .hero::after {
+      content:""; position:absolute; z-index:-1; width:360px; height:360px;
+      left:-90px; top:-145px; border:1px solid rgba(244,242,233,.17);
+      border-radius:50%; box-shadow:0 0 0 35px rgba(244,242,233,.035),0 0 0 75px rgba(244,242,233,.025);
+    }
+    .hero-content { padding:42px clamp(24px,6vw,66px); max-width:760px; }
+    .eyebrow { font-size:11px; font-weight:600; letter-spacing:1.5px; color:#d7dacb; }
+    h1 { margin:9px 0 2px; font-size:clamp(29px,5vw,47px); line-height:1.5; font-weight:800; }
+    .hero-en { direction:ltr; text-align:right; font-size:clamp(12px,2vw,16px); color:#e0e2d7; letter-spacing:.5px; }
+    .hero p { margin:17px 0 22px; max-width:570px; color:#f0f0e9; font-size:14px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 17px; border-radius:13px; font-size:12px; font-weight:700;
+      transition:transform .2s, background .2s;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-light { color:var(--olive-deep); background:var(--cream); }
+    .btn-outline { color:var(--white); border:1px solid rgba(255,255,255,.4); }
+    .intro-row { display:flex; align-items:center; justify-content:space-between; gap:20px; margin:34px 0 16px; }
+    .section-kicker { color:var(--olive-soft); font-size:10px; font-weight:800; letter-spacing:1.6px; direction:ltr; text-align:right; }
+    h2 { margin:2px 0 0; font-size:21px; line-height:1.6; font-weight:800; }
+    .intro-copy { max-width:690px; color:#65675d; font-size:13px; margin:10px 0 0; }
+    .year-chip {
+      flex:0 0 auto; padding:9px 14px; border:1px solid var(--line);
+      background:var(--cream); border-radius:14px; color:var(--olive);
+      font-size:11px; font-weight:700;
+    }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin-top:22px; }
+    .card {
+      min-height:158px; position:relative; overflow:hidden; display:flex; flex-direction:column;
+      padding:19px; border:1px solid var(--line); border-radius:19px;
+      background:var(--white); box-shadow:0 5px 18px rgba(48,55,37,.035);
+      transition:transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:rgba(85,93,67,.35); }
+    .card::after { content:""; position:absolute; width:95px; height:95px; left:-43px; bottom:-49px; border-radius:50%; background:var(--cream); }
+    .card-icon {
+      width:39px; height:39px; display:grid; place-items:center; border-radius:13px;
+      color:var(--olive); background:var(--cream); margin-bottom:13px;
+    }
+    .card-icon svg { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .card h3 { margin:0 0 4px; font-size:14px; font-weight:800; }
+    .card p { margin:0; color:var(--muted); font-size:11px; line-height:1.8; }
+    .card .arrow { margin-top:auto; padding-top:11px; color:var(--olive-soft); font-size:11px; font-weight:700; }
+    .feature {
+      margin-top:30px; padding:23px 25px; display:grid; grid-template-columns:1.3fr 1fr;
+      gap:22px; align-items:center; border-radius:22px; background:var(--cream);
+    }
+    .feature h2 { font-size:18px; }
+    .feature p { margin:8px 0 0; color:#65675d; font-size:12px; }
+    .feature-link {
+      justify-self:start; display:inline-flex; align-items:center; gap:9px;
+      background:var(--olive); color:white; padding:12px 17px; border-radius:13px;
+      font-size:12px; font-weight:700;
+    }
+    .feature-link:hover { background:var(--olive-deep); }
+    .quick-links { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:17px 0 38px; }
+    .quick-link {
+      display:flex; align-items:center; gap:12px; padding:15px;
+      border:1px solid var(--line); border-radius:16px; background:var(--white);
+      transition:transform .2s, border-color .2s;
+    }
+    .quick-link:hover { transform:translateY(-3px); border-color:var(--olive-soft); }
+    .quick-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:var(--cream); color:var(--olive); font-size:17px; }
+    .quick-link strong { display:block; font-size:12px; }
+    .quick-link small { display:block; color:var(--muted); font-size:10px; }
+    footer { background:var(--olive-deep); color:#f4f2e9; padding:25px 0; }
+    .footer-inner { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    footer strong { font-size:13px; }
+    footer p { margin:3px 0 0; color:#d3d6c9; font-size:10px; }
+    .footer-en { direction:ltr; text-align:left; color:#c6cbbb; font-size:10px; }
+    .reveal { animation:rise .65s both; }
+    @keyframes rise { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+    @media (max-width:800px) {
+      .cards { grid-template-columns:repeat(2,1fr); }
+      .hero { min-height:290px; }
+    }
+    @media (max-width:540px) {
+      .wrap { width:min(100% - 26px,1080px); }
+      .topbar { padding:12px 0; }
+      .brand-mark { width:42px; height:42px; flex-basis:42px; border-radius:14px; }
+      .brand-name { font-size:13px; }
+      .brand-en { font-size:9px; }
+      .university { display:none; }
+      .hero { margin-top:15px; min-height:315px; border-radius:23px; }
+      .hero-content { padding:29px 23px; }
+      .hero p { font-size:12px; }
+      .intro-row { align-items:flex-start; margin-top:27px; }
+      h2 { font-size:18px; }
+      .intro-copy { font-size:12px; }
+      .year-chip { font-size:10px; padding:7px 10px; }
+      .cards { gap:9px; margin-top:17px; }
+      .card { min-height:155px; padding:14px; border-radius:16px; }
+      .card h3 { font-size:12px; }
+      .card p { font-size:10px; }
+      .feature { grid-template-columns:1fr; padding:20px; gap:15px; }
+      .feature-link { justify-self:stretch; }
+      .quick-links { grid-template-columns:1fr; gap:9px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .footer-en { text-align:right; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#home" aria-label="صفحه اصلی گروه زیست‌شناسی">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>
+            <path d="M8.5 6h7M7.5 10h9M7.5 14h9M8.5 18h7"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">گروه زیست‌شناسی</span>
+          <span class="brand-en">DEPARTMENT OF BIOLOGY</span>
+        </span>
+      </a>
+      <span class="university">دانشگاه فردوسی مشهد</span>
+    </div>
+  </header>
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
-</script>
+  <main id="home" class="wrap">
+    <section class="hero reveal">
+      <div class="hero-content">
+        <div class="eyebrow">FERDOWSI UNIVERSITY OF MASHHAD</div>
+        <h1>گروه زیست‌شناسی</h1>
+        <div class="hero-en">Department of Biology</div>
+        <p>قطب زیست‌شناسی شرق کشور؛ بستری برای آموزش، پژوهش و گسترش مرزهای دانش در علوم زیستی.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">ورود به وب‌سایت رسمی <span>↗</span></a>
+          <a class="btn btn-outline" href="#sections">آشنایی با بخش‌های گروه <span>↓</span></a>
+        </div>
+      </div>
+    </section>
 
+    <section aria-labelledby="about-title">
+      <div class="intro-row">
+        <div>
+          <div class="section-kicker">ABOUT THE DEPARTMENT</div>
+          <h2 id="about-title">درباره گروه زیست‌شناسی</h2>
+          <p class="intro-copy">گروه زیست‌شناسی دانشگاه فردوسی مشهد از سال ۱۳۴۷ در مسیر آموزش و پژوهش علوم زیستی فعالیت می‌کند. برای آشنایی با تاریخچه، ساختار آموزشی و اطلاعات تکمیلی، به وب‌سایت رسمی گروه مراجعه کنید.</p>
+        </div>
+        <span class="year-chip">تأسیس ۱۳۴۷</span>
+      </div>
+    </section>
+
+    <section id="sections" aria-label="دسترسی به بخش‌های گروه">
+      <div class="section-kicker">EXPLORE BIOLOGY</div>
+      <h2>بخش‌های گروه</h2>
+      <div class="cards">
+        <a class="card" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg></span>
+          <h3>اعضای هیئت علمی</h3><p>معرفی استادان، مرتبه علمی و راه‌های ارتباطی</p><span class="arrow">مشاهده در سایت رسمی ↗</span>
+        </a>
+        <a class="card" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7c4 0 4 4 7 4s3-4 7-4M5 17c4 0 4-4 7-4s3 4 7 4"/></svg></span>
+          <h3>حوزه‌های پژوهشی</h3><p>زمینه‌های تخصصی و فعالیت‌های علمی گروه</p><span class="arrow">آشنایی بیشتر ↗</span>
+        </a>
+        <a class="card" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8M9 18h6"/></svg></span>
+          <h3>آزمایشگاه‌ها</h3><p>فضاها و امکانات آموزشی و پژوهشی</p><span class="arrow">مشاهده اطلاعات ↗</span>
+        </a>
+        <a class="card" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h5"/></svg></span>
+          <h3>اخبار و اطلاعیه‌ها</h3><p>خبرها، اطلاعیه‌های آموزشی و رویدادهای گروه</p><span class="arrow">دنبال‌کردن اخبار ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="feature" aria-label="وب‌سایت رسمی گروه">
+      <div>
+        <div class="section-kicker">OFFICIAL WEBSITE</div>
+        <h2>اطلاعات کامل گروه را در وب‌سایت رسمی ببینید</h2>
+        <p>جزئیات اعضای هیئت علمی، برنامه‌های آموزشی، پژوهش‌ها و اطلاعیه‌های به‌روز در پایگاه رسمی گروه منتشر می‌شود.</p>
+      </div>
+      <a class="feature-link" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">وب‌سایت رسمی گروه زیست‌شناسی <span>↗</span></a>
+    </section>
+
+    <section aria-labelledby="quick-title">
+      <div class="intro-row">
+        <div>
+          <div class="section-kicker">QUICK ACCESS</div>
+          <h2 id="quick-title">دسترسی سریع</h2>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a class="quick-link" href="https://bio.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="quick-icon">⌂</span><span><strong>وب‌سایت گروه زیست‌شناسی</strong><small>پایگاه رسمی گروه</small></span>
+        </a>
+        <a class="quick-link" href="https://www.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="quick-icon">🏛</span><span><strong>دانشگاه فردوسی مشهد</strong><small>پایگاه رسمی دانشگاه</small></span>
+        </a>
+        <a class="quick-link" href="https://vu.um.ac.ir/" target="_blank" rel="noopener">
+          <span class="quick-icon">↗</span><span><strong>سامانه آموزش مجازی</strong><small>ورود به سامانه VU</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>گروه زیست‌شناسی دانشگاه فردوسی مشهد</strong>
+        <p>قطب زیست‌شناسی شرق کشور · تأسیس ۱۳۴۷</p>
+      </div>
+      <div class="footer-en">DEPARTMENT OF BIOLOGY<br>FERDOWSI UNIVERSITY OF MASHHAD</div>
+    </div>
+  </footer>
 </body>
 </html>
